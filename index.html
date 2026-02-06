@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="system">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Homelab - Centro de Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --card-bg-hover: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tema oscuro explícito */
+        [data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --card-bg-hover: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tema claro */
+        [data-theme="light"] {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-bg-hover: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Tema sistema - oscuro */
+        @media (prefers-color-scheme: dark) {
+            [data-theme="system"] {
+                --bg-main: #0f172a;
+                --bg-card: #1e293b;
+                --bg-hover: #334155;
+                --text-primary: #f1f5f9;
+                --text-secondary: #94a3b8;
+                --border: #334155;
+                --card-bg: rgba(255, 255, 255, 0.06);
+                --card-bg-hover: rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        /* Tema sistema - claro */
+        @media (prefers-color-scheme: light) {
+            [data-theme="system"] {
+                --bg-main: #f8fafc;
+                --bg-card: #ffffff;
+                --bg-hover: #f1f5f9;
+                --text-primary: #0f172a;
+                --text-secondary: #64748b;
+                --border: #e2e8f0;
+                --card-bg: rgba(255, 255, 255, 0.7);
+                --card-bg-hover: rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(at 20% 30%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 80% 70%, rgba(139, 92, 246, 0.12) 0px, transparent 50%);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2.5rem 2rem;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .search-container {
+            max-width: 450px;
+            margin: 0 auto 1.25rem;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.75rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-box::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.55rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--card-bg-hover);
+            border-color: var(--primary);
+        }
+
+        /* Selector de tema */
+        .theme-selector {
+            display: flex;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .theme-option {
+            padding: 0.4rem 0.7rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .theme-option:hover {
+            color: var(--text-primary);
+        }
+
+        .theme-option.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.875rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        /* Grid horizontal con wrap */
+        .apps-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        /* Card horizontal compacta */
+        .app-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 200px;
+            max-width: 320px;
+            flex: 1 1 auto;
+        }
+
+        .app-card:hover {
+            transform: translateY(-3px);
+            background: var(--card-bg-hover);
+            border-color: var(--primary);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.15);
+        }
+
+        .app-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            overflow: hidden;
+        }
+
+        .app-icon img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        /* Iconos de sección */
+        .section-icon img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .app-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+
+        .app-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .app-description {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .app-url {
+            font-size: 0.65rem;
+            color: var(--primary);
+            opacity: 0.7;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .empty-section {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            background: var(--card-bg);
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        .empty-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
+            opacity: 0.3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 2rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto 0.75rem;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .container { padding: 1rem; }
+            .header-actions { flex-direction: column; }
+            .app-card {
+                min-width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .app-card {
+                min-width: 45%;
+                max-width: 48%;
+            }
+        }
+
+        /* Links de interés */
+        .links-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .links-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.8rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .link-item:hover {
+            background: var(--card-bg-hover);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .link-favicon {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+
+        /* Logo personalizado */
+        .logo img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        /* Iconos MDI en modo oscuro - invertir a blanco */
+        .mdi-icon {
+            transition: filter 0.3s;
+            filter: none;
+        }
+
+        [data-theme="dark"] .mdi-icon {
+            filter: invert(1) !important;
+        }
+
+        [data-theme="light"] .mdi-icon {
+            filter: none !important;
+        }
+
+        @media (prefers-color-scheme: light) {
+            [data-theme="system"] .mdi-icon {
+                filter: none !important;
+            }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            [data-theme="system"] .mdi-icon {
+                filter: invert(1) !important;
+            }
+        }
+
+        /* Iconos del selector de tema - siempre visibles según el modo */
+        [data-theme="dark"] .theme-selector .theme-option img {
+            filter: invert(1) !important;
+        }
+
+        [data-theme="light"] .theme-selector .theme-option img {
+            filter: none !important;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            [data-theme="system"] .theme-selector .theme-option img {
+                filter: invert(1) !important;
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            [data-theme="system"] .theme-selector .theme-option img {
+                filter: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo" id="headerLogo"><img src="https://api.iconify.design/mdi/archive-settings.svg" alt="Logo" style="width:40px;height:40px;filter:invert(1);"></div>
+            <h1 id="headerTitle">Mi Homelab</h1>
+            <p class="subtitle" id="headerSubtitle">Centro de Control de Aplicaciones</p>
+
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-box" id="searchBox" data-i18n-placeholder="searchPlaceholder" placeholder="Buscar aplicaciones...">
+            </div>
+
+            <div class="header-actions">
+                <a href="admin-portal.html" class="btn btn-primary">
+                    <img src="https://api.iconify.design/mdi/cog.svg" alt="" style="width:16px;height:16px;filter:invert(1);"> <span data-i18n="settings">Configuración</span>
+                </a>
+                <div class="theme-selector">
+                    <button class="theme-option" data-theme="light" data-i18n-title="themeLight" title="Tema claro"><img src="https://api.iconify.design/mdi/white-balance-sunny.svg" alt="" class="mdi-icon" style="width:16px;height:16px;vertical-align:middle;"></button>
+                    <button class="theme-option" data-theme="system" data-i18n-title="themeSystem" title="Tema del sistema"><img src="https://api.iconify.design/mdi/monitor.svg" alt="" class="mdi-icon" style="width:16px;height:16px;vertical-align:middle;"></button>
+                    <button class="theme-option" data-theme="dark" data-i18n-title="themeDark" title="Tema oscuro"><img src="https://api.iconify.design/mdi/moon-waxing-crescent.svg" alt="" class="mdi-icon" style="width:16px;height:16px;vertical-align:middle;"></button>
+                </div>
+            </div>
+        </header>
+
+        <div id="sectionsContainer">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p data-i18n="loading">Cargando aplicaciones...</p>
+            </div>
+        </div>
+
+        <!-- Links de interés -->
+        <div class="links-section" id="linksSection" style="display: none;">
+            <div class="links-header">
+                <img src="https://api.iconify.design/mdi/link.svg" alt="" class="mdi-icon" style="width:16px;height:16px;opacity:0.7;"> <span data-i18n="linksOfInterest">Links de Interés</span>
+            </div>
+            <div class="links-grid" id="linksContainer"></div>
+        </div>
+
+        <footer>
+            <p><img src="https://api.iconify.design/mdi/home-analytics.svg" alt="" class="mdi-icon" style="width:16px;height:16px;vertical-align:middle;opacity:0.7;margin-right:4px;"><span id="footerText">Homelab Personal</span></p>
+        </footer>
+    </div>
+
+    <script>
+        let allSections = [];
+        let allApps = [];
+        let allLinks = [];
+        let theme = {};
+        let currentLang = 'es';
+
+        // Sistema de traducciones
+        const translations = {
+            es: {
+                settings: 'Configuración',
+                searchPlaceholder: 'Buscar aplicaciones...',
+                loading: 'Cargando aplicaciones...',
+                linksOfInterest: 'Links de Interés',
+                welcomeTitle: '¡Bienvenido a tu Homelab!',
+                welcomeText: 'No hay aplicaciones configuradas.',
+                configure: 'Configurar',
+                noAppsInSection: 'No hay aplicaciones en esta sección',
+                themeLight: 'Tema claro',
+                themeSystem: 'Tema del sistema',
+                themeDark: 'Tema oscuro'
+            },
+            en: {
+                settings: 'Settings',
+                searchPlaceholder: 'Search applications...',
+                loading: 'Loading applications...',
+                linksOfInterest: 'Links of Interest',
+                welcomeTitle: 'Welcome to your Homelab!',
+                welcomeText: 'No applications configured.',
+                configure: 'Configure',
+                noAppsInSection: 'No applications in this section',
+                themeLight: 'Light theme',
+                themeSystem: 'System theme',
+                themeDark: 'Dark theme'
+            }
+        };
+
+        // Detectar idioma del navegador
+        function detectLanguage() {
+            const browserLang = navigator.language || navigator.userLanguage;
+            const lang = browserLang.substring(0, 2).toLowerCase();
+            return translations[lang] ? lang : 'es';
+        }
+
+        // Obtener traducción
+        function t(key) {
+            return translations[currentLang][key] || translations['es'][key] || key;
+        }
+
+        // Aplicar traducciones a la página
+        function applyTranslations() {
+            // Actualizar atributo lang del HTML
+            document.documentElement.lang = currentLang;
+
+            // Elementos con data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = t(key);
+            });
+
+            // Elementos con data-i18n-placeholder
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                el.placeholder = t(key);
+            });
+
+            // Elementos con data-i18n-title
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                el.title = t(key);
+            });
+        }
+
+        // Repositorios de iconos
+        const ICON_SOURCES = {
+            selfhstSvg: 'https://cdn.jsdelivr.net/gh/selfhst/icons/svg/',
+            selfhstPng: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/',
+            selfhstWebp: 'https://cdn.jsdelivr.net/gh/selfhst/icons/webp/',
+            mdi: 'https://cdn.jsdelivr.net/npm/@mdi/svg/svg/',
+            dashboardIcons: 'https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/',
+            simpleIcons: 'https://cdn.simpleicons.org/',
+            favicon: 'https://www.google.com/s2/favicons?domain='
+        };
+
+        // Mapeo de nombres de apps a slugs de iconos conocidos
+        const ICON_MAPPINGS = {
+            'home assistant': 'home-assistant',
+            'homeassistant': 'home-assistant',
+            'plex': 'plex',
+            'jellyfin': 'jellyfin',
+            'sonarr': 'sonarr',
+            'radarr': 'radarr',
+            'portainer': 'portainer',
+            'proxmox': 'proxmox',
+            'pihole': 'pi-hole',
+            'pi-hole': 'pi-hole',
+            'nextcloud': 'nextcloud',
+            'grafana': 'grafana',
+            'nginx': 'nginx',
+            'traefik': 'traefik',
+            'docker': 'docker',
+            'unraid': 'unraid',
+            'truenas': 'truenas',
+            'synology': 'synology',
+            'qbittorrent': 'qbittorrent',
+            'transmission': 'transmission',
+            'prowlarr': 'prowlarr',
+            'bazarr': 'bazarr',
+            'overseerr': 'overseerr',
+            'tautulli': 'tautulli',
+            'vaultwarden': 'vaultwarden',
+            'bitwarden': 'bitwarden',
+            'adguard': 'adguard-home',
+            'wireguard': 'wireguard',
+            'openvpn': 'openvpn',
+            'cloudflare': 'cloudflare',
+            'uptime kuma': 'uptime-kuma',
+            'heimdall': 'heimdall',
+            'organizr': 'organizr',
+            'homarr': 'homarr',
+            'dashy': 'dashy',
+            'homepage': 'homepage',
+            'gitea': 'gitea',
+            'gitlab': 'gitlab',
+            'github': 'github',
+            'minecraft': 'minecraft',
+            'emby': 'emby',
+            'calibre': 'calibre',
+            'paperless': 'paperless-ngx',
+            'immich': 'immich',
+            'photoprism': 'photoprism',
+            'mealie': 'mealie',
+            'freshrss': 'freshrss',
+            'audiobookshelf': 'audiobookshelf',
+            'lidarr': 'lidarr',
+            'readarr': 'readarr'
+        };
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            currentLang = detectLanguage();
+            applyTranslations();
+            initializeTheme();
+            loadTheme();
+            loadData();
+            initializeSearch();
+            initializeThemeSelector();
+        });
+
+        // Tema
+        function initializeTheme() {
+            const saved = localStorage.getItem('themePreference') || 'system';
+            document.documentElement.setAttribute('data-theme', saved);
+            updateThemeSelector(saved);
+        }
+
+        function updateThemeSelector(theme) {
+            document.querySelectorAll('.theme-option').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.theme === theme);
+            });
+        }
+
+        function initializeThemeSelector() {
+            document.querySelectorAll('.theme-option').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const theme = btn.dataset.theme;
+                    document.documentElement.setAttribute('data-theme', theme);
+                    localStorage.setItem('themePreference', theme);
+                    updateThemeSelector(theme);
+                });
+            });
+        }
+
+        // Cargar tema personalizado
+        function loadTheme() {
+            try {
+                const savedTheme = localStorage.getItem('portalTheme');
+                if (savedTheme) {
+                    theme = JSON.parse(savedTheme);
+                    applyTheme(theme);
+                } else {
+                    fetch('data/portal-theme.json')
+                        .then(res => res.ok ? res.json() : null)
+                        .then(serverTheme => {
+                            if (serverTheme) {
+                                theme = serverTheme;
+                                applyTheme(theme);
+                                localStorage.setItem('portalTheme', JSON.stringify(theme));
+                            }
+                        })
+                        .catch(() => {});
+                }
+            } catch (error) {
+                console.log('Usando tema por defecto');
+            }
+        }
+
+        function applyTheme(theme) {
+            const root = document.documentElement;
+            if (theme.primary) root.style.setProperty('--primary', theme.primary);
+            if (theme.secondary) root.style.setProperty('--secondary', theme.secondary);
+            if (theme.accent) root.style.setProperty('--accent', theme.accent);
+
+            if (theme.config) {
+                if (theme.config.title) {
+                    document.getElementById('headerTitle').textContent = theme.config.title;
+                    document.title = theme.config.title;
+                }
+                if (theme.config.subtitle) {
+                    document.getElementById('headerSubtitle').textContent = theme.config.subtitle;
+                }
+                if (theme.config.footerText) {
+                    document.getElementById('footerText').textContent = theme.config.footerText;
+                }
+                // Logo: URL de imagen o emoji
+                const logoEl = document.getElementById('headerLogo');
+                if (theme.config.logoUrl) {
+                    logoEl.innerHTML = `<img src="${theme.config.logoUrl}" alt="Logo" onerror="this.innerHTML='<img src=\\'https://api.iconify.design/mdi/archive-settings.svg\\' style=\\'width:40px;height:40px;filter:invert(1);\\'>'">`;
+                    // También usar como favicon
+                    updateFavicon(theme.config.logoUrl);
+                } else if (theme.config.logo) {
+                    logoEl.textContent = theme.config.logo;
+                } else {
+                    // Logo por defecto
+                    logoEl.innerHTML = `<img src="https://api.iconify.design/mdi/archive-settings.svg" alt="Logo" style="width:40px;height:40px;filter:invert(1);">`;
+                }
+            }
+
+            // Fondo personalizado
+            const body = document.body;
+            if (theme.background && theme.background.imageUrl) {
+                // Imagen de fondo con overlay oscuro para legibilidad
+                body.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('${theme.background.imageUrl}')`;
+                body.style.backgroundSize = 'cover';
+                body.style.backgroundPosition = 'center';
+                body.style.backgroundAttachment = 'fixed';
+                body.style.backgroundColor = '';
+            } else if (theme.background && theme.background.color && theme.background.color !== '#0f172a' && theme.background.color !== '#f8fafc') {
+                // Color personalizado manteniendo gradientes sutiles
+                body.style.backgroundColor = theme.background.color;
+                body.style.backgroundImage = `
+                    radial-gradient(at 20% 30%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                    radial-gradient(at 80% 70%, rgba(139, 92, 246, 0.15) 0px, transparent 50%)
+                `;
+                body.style.backgroundSize = '';
+                body.style.backgroundPosition = '';
+                body.style.backgroundAttachment = '';
+            } else {
+                // Restaurar fondo por defecto (usa CSS variables)
+                body.style.backgroundColor = '';
+                body.style.backgroundImage = '';
+                body.style.backgroundSize = '';
+                body.style.backgroundPosition = '';
+                body.style.backgroundAttachment = '';
+            }
+        }
+
+        // Actualizar favicon dinámicamente
+        function updateFavicon(url) {
+            let link = document.querySelector("link[rel*='icon']");
+            if (!link) {
+                link = document.createElement('link');
+                link.rel = 'icon';
+                document.head.appendChild(link);
+            }
+            link.href = url;
+        }
+
+        // Cargar datos
+        async function loadData() {
+            try {
+                const response = await fetch('api/portal.php?action=getSections');
+                const result = await response.json();
+
+                if (result.success) {
+                    allSections = result.data.sections || [];
+                    allApps = result.data.apps || [];
+                    allLinks = result.data.links || [];
+                    allSections.sort((a, b) => (a.order || 0) - (b.order || 0));
+                    allLinks.sort((a, b) => (a.order || 0) - (b.order || 0));
+                    renderSections();
+                    renderLinks();
+                } else {
+                    showEmptyState();
+                }
+            } catch (error) {
+                console.error('Error cargando datos:', error);
+                showEmptyState();
+            }
+        }
+
+        // Obtener URL del icono
+        function getIconUrl(item, format = 'svg') {
+            // Si tiene URL personalizada, usarla
+            if (item.iconUrl) return item.iconUrl;
+
+            // Intentar buscar en el mapeo
+            const itemNameLower = item.name.toLowerCase().trim();
+            const mappedSlug = ICON_MAPPINGS[itemNameLower];
+
+            if (mappedSlug) {
+                // Detectar si es icono MDI (empieza con mdi-)
+                if (mappedSlug.startsWith('mdi-')) {
+                    return `${ICON_SOURCES.mdi}${mappedSlug.replace('mdi-', '')}.svg`;
+                }
+                // Usar selfh.st con el formato especificado
+                const source = format === 'png' ? ICON_SOURCES.selfhstPng :
+                               format === 'webp' ? ICON_SOURCES.selfhstWebp :
+                               ICON_SOURCES.selfhstSvg;
+                return `${source}${mappedSlug}.${format}`;
+            }
+
+            // Generar slug automático
+            const autoSlug = itemNameLower
+                .replace(/\s+/g, '-')
+                .replace(/[^a-z0-9-]/g, '');
+
+            // Intentar con selfh.st SVG por defecto
+            return `${ICON_SOURCES.selfhstSvg}${autoSlug}.svg`;
+        }
+
+        // Renderizar icono (para apps y secciones)
+        function renderIcon(item, size = 'normal') {
+            const iconUrl = getIconUrl(item);
+            const fallback = item.icon || (size === 'section' ? '📦' : '🔗');
+
+            // Si tiene URL de icono, usarlo con fallback
+            if (item.iconUrl || ICON_MAPPINGS[item.name.toLowerCase().trim()]) {
+                return `<img src="${iconUrl}" alt="${item.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='${fallback}';">`;
+            }
+
+            // Intentar cargar icono automáticamente, con fallback
+            return `<img src="${iconUrl}" alt="${item.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='${fallback}';">`;
+        }
+
+        // Renderizar secciones
+        function renderSections(filteredApps = null) {
+            const container = document.getElementById('sectionsContainer');
+            const appsToRender = filteredApps || allApps;
+
+            if (allSections.length === 0) {
+                showEmptyState();
+                return;
+            }
+
+            container.innerHTML = allSections.map(section => {
+                const sectionApps = appsToRender.filter(app =>
+                    app.sectionId === section.id && app.visible !== false
+                );
+
+                sectionApps.sort((a, b) => (a.order || 0) - (b.order || 0));
+
+                if (filteredApps && sectionApps.length === 0) {
+                    return '';
+                }
+
+                // Renderizar icono de sección
+                const sectionIconHtml = section.iconUrl
+                    ? `<img src="${section.iconUrl}" alt="" style="width:18px;height:18px;object-fit:contain;" onerror="this.parentElement.innerHTML='📦'">`
+                    : (section.icon || '📦');
+
+                return `
+                    <div class="section">
+                        <div class="section-header">
+                            <div class="section-icon" style="background: ${section.color || 'var(--secondary)'}">
+                                ${sectionIconHtml}
+                            </div>
+                            <h2 class="section-title">${section.name}</h2>
+                        </div>
+                        <div class="apps-grid">
+                            ${sectionApps.length > 0 ? sectionApps.map(app => `
+                                <a href="${app.url}" target="_blank" class="app-card">
+                                    <div class="app-icon" style="background: ${app.color || 'linear-gradient(135deg, var(--primary), var(--secondary))'}">
+                                        ${renderIcon(app)}
+                                    </div>
+                                    <div class="app-info">
+                                        <div class="app-name">${app.name}</div>
+                                        ${app.description ? `<div class="app-description">${app.description}</div>` : ''}
+                                        ${app.showUrl !== false ? `<div class="app-url">${app.url}</div>` : ''}
+                                    </div>
+                                </a>
+                            `).join('') : `
+                                <div class="empty-section">
+                                    <div class="empty-icon">📭</div>
+                                    <p>${t('noAppsInSection')}</p>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Mostrar estado vacío
+        function showEmptyState() {
+            const container = document.getElementById('sectionsContainer');
+            container.innerHTML = `
+                <div class="empty-section" style="margin: 3rem auto; max-width: 400px; padding: 2.5rem;">
+                    <div class="empty-icon" style="font-size: 2.5rem;">🚀</div>
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.2rem;">${t('welcomeTitle')}</h3>
+                    <p style="margin-bottom: 1.25rem; color: var(--text-secondary); font-size: 0.9rem;">${t('welcomeText')}</p>
+                    <a href="admin-portal.html" class="btn btn-primary">
+                        ⚙️ ${t('configure')}
+                    </a>
+                </div>
+            `;
+        }
+
+        // Renderizar links
+        function renderLinks() {
+            const section = document.getElementById('linksSection');
+            const container = document.getElementById('linksContainer');
+
+            if (allLinks.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            container.innerHTML = allLinks.map(link => {
+                // Usar favicon de Google o icono personalizado
+                const iconUrl = link.iconUrl || `${ICON_SOURCES.favicon}${new URL(link.url).hostname}&sz=32`;
+
+                return `
+                    <a href="${link.url}" target="_blank" class="link-item">
+                        <img src="${iconUrl}" alt="" class="link-favicon" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2218%22 font-size=%2218%22>🔗</text></svg>'">
+                        ${link.name}
+                    </a>
+                `;
+            }).join('');
+        }
+
+        // Búsqueda
+        function initializeSearch() {
+            const searchBox = document.getElementById('searchBox');
+            searchBox.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+
+                if (query === '') {
+                    renderSections();
+                    return;
+                }
+
+                const filtered = allApps.filter(app =>
+                    app.name.toLowerCase().includes(query) ||
+                    (app.description && app.description.toLowerCase().includes(query)) ||
+                    (app.url && app.url.toLowerCase().includes(query))
+                );
+
+                renderSections(filtered);
+            });
+        }
+    </script>
+</body>
+</html>

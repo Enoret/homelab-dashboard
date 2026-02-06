@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="system">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Homelab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --card-bg-hover: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tema claro */
+        [data-theme="light"] {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-bg-hover: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Tema sistema - claro */
+        @media (prefers-color-scheme: light) {
+            [data-theme="system"] {
+                --bg-main: #f8fafc;
+                --bg-card: #ffffff;
+                --bg-hover: #f1f5f9;
+                --text-primary: #0f172a;
+                --text-secondary: #64748b;
+                --border: #e2e8f0;
+                --card-bg: rgba(255, 255, 255, 0.7);
+                --card-bg-hover: rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(at 20% 30%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 80% 70%, rgba(139, 92, 246, 0.12) 0px, transparent 50%);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2.5rem 2rem;
+        }
+
+        .header-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.875rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn {
+            padding: 0.55rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--card-bg-hover);
+            border-color: var(--primary);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        /* Selector de tema */
+        .theme-selector {
+            display: flex;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .theme-option {
+            padding: 0.4rem 0.7rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .theme-option:hover {
+            color: var(--text-primary);
+        }
+
+        .theme-option.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.65rem;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        input[type="color"] {
+            height: 40px;
+            cursor: pointer;
+            padding: 0.2rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-item, .app-item {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.875rem 1rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+            cursor: move;
+        }
+
+        .section-item:hover, .app-item:hover {
+            border-color: var(--primary);
+            transform: translateX(3px);
+        }
+
+        .section-item.dragging, .app-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.98);
+        }
+
+        .section-item.drag-over, .app-item.drag-over {
+            border-color: var(--success);
+            border-style: dashed;
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .drag-handle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: grab;
+            margin-right: 0.6rem;
+            user-select: none;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .item-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-meta {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 3px solid;
+            font-weight: 500;
+            font-size: 0.85rem;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 1.6rem;
+            margin-bottom: 0.4rem;
+            opacity: 0.3;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            max-width: 450px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
+            background: var(--card-bg);
+            padding: 3px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .tab {
+            padding: 0.55rem 0.875rem;
+            cursor: pointer;
+            border-radius: 7px;
+            transition: all 0.2s;
+            font-weight: 500;
+            font-size: 0.8rem;
+            flex: 1;
+            text-align: center;
+        }
+
+        .tab:hover {
+            background: var(--bg-hover);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Campo de URL del icono con preview */
+        .icon-input-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .icon-input-row input {
+            flex: 1;
+        }
+
+        .icon-preview {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            overflow: hidden;
+        }
+
+        .icon-preview img {
+            width: 26px;
+            height: 26px;
+            object-fit: contain;
+        }
+
+        .form-group small {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            display: block;
+            margin-top: 0.3rem;
+        }
+
+        .form-group small a {
+            color: var(--primary);
+        }
+
+        /* Upload row */
+        .upload-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Vista unificada de contenido */
+        .section-block {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+        }
+
+        .section-block.dragging { opacity: 0.5; }
+        .section-block.drag-over { border-color: var(--success); border-style: dashed; }
+
+        .section-header-row {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .section-header-row:hover { background: var(--bg-hover); }
+
+        .section-toggle {
+            margin-right: 0.5rem;
+            transition: transform 0.2s;
+            font-size: 0.8rem;
+        }
+
+        .section-block.collapsed .section-toggle { transform: rotate(-90deg); }
+        .section-block.collapsed .section-apps { display: none; }
+
+        .section-apps {
+            border-top: 1px solid var(--border);
+            padding: 0.5rem;
+            background: var(--card-bg);
+        }
+
+        .section-apps .app-item {
+            margin-bottom: 0.4rem;
+            margin-left: 1rem;
+        }
+
+        .section-apps .app-item:last-child { margin-bottom: 0; }
+
+        .section-apps .empty-apps {
+            text-align: center;
+            padding: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.5rem; }
+            .container { padding: 1rem; }
+            .header-actions { flex-direction: column; }
+        }
+
+        /* Iconos MDI en modo oscuro - invertir a blanco */
+        .mdi-icon {
+            transition: filter 0.3s;
+            filter: none;
+        }
+
+        [data-theme="dark"] .mdi-icon {
+            filter: invert(1) !important;
+        }
+
+        [data-theme="light"] .mdi-icon {
+            filter: none !important;
+        }
+
+        @media (prefers-color-scheme: light) {
+            [data-theme="system"] .mdi-icon {
+                filter: none !important;
+            }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            [data-theme="system"] .mdi-icon {
+                filter: invert(1) !important;
+            }
+        }
+
+        /* Iconos del selector de tema - siempre visibles según el modo */
+        [data-theme="dark"] .theme-selector .theme-option img {
+            filter: invert(1) !important;
+        }
+
+        [data-theme="light"] .theme-selector .theme-option img {
+            filter: none !important;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            [data-theme="system"] .theme-selector .theme-option img {
+                filter: invert(1) !important;
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            [data-theme="system"] .theme-selector .theme-option img {
+                filter: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-icon"><img src="https://api.iconify.design/mdi/cog.svg" alt="" style="width:32px;height:32px;filter:invert(1);"></div>
+            <h1 data-i18n="settings">Configuración</h1>
+            <p class="subtitle" data-i18n="settingsSubtitle">Secciones, aplicaciones y personalización</p>
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-secondary" data-i18n="backToPortal">
+                    ← Portal
+                </a>
+                <div class="theme-selector">
+                    <button class="theme-option" data-theme="light" data-i18n-title="themeLight" title="Tema claro"><img src="https://api.iconify.design/mdi/white-balance-sunny.svg" alt="" class="mdi-icon" style="width:16px;height:16px;vertical-align:middle;"></button>
+                    <button class="theme-option" data-theme="system" data-i18n-title="themeSystem" title="Tema del sistema"><img src="https://api.iconify.design/mdi/monitor.svg" alt="" class="mdi-icon" style="width:16px;height:16px;vertical-align:middle;"></button>
+                    <button class="theme-option" data-theme="dark" data-i18n-title="themeDark" title="Tema oscuro"><img src="https://api.iconify.design/mdi/moon-waxing-crescent.svg" alt="" class="mdi-icon" style="width:16px;height:16px;vertical-align:middle;"></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tab-container">
+            <div class="tab active" data-tab="content"><img src="https://api.iconify.design/mdi/folder.svg" alt="" class="mdi-icon" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"> <span data-i18n="tabContent">Contenido</span></div>
+            <div class="tab" data-tab="links"><img src="https://api.iconify.design/mdi/link.svg" alt="" class="mdi-icon" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"> <span data-i18n="tabLinks">Links</span></div>
+            <div class="tab" data-tab="theme"><img src="https://api.iconify.design/mdi/palette.svg" alt="" class="mdi-icon" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"> <span data-i18n="tabTheme">Tema</span></div>
+        </div>
+
+        <!-- Tab: Contenido (Secciones + Apps unificadas) -->
+        <div class="tab-content active" id="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><img src="https://api.iconify.design/mdi/folder.svg" alt="" class="mdi-icon" style="width:18px;height:18px;vertical-align:middle;margin-right:4px;"> <span data-i18n="sectionsAndApps">Secciones y Apps</span></h2>
+                    <div style="display: flex; gap: 0.4rem;">
+                        <button onclick="openSectionModal()" class="btn btn-secondary btn-small" data-i18n="addSection">➕ Sección</button>
+                        <button onclick="openAppModal()" class="btn btn-primary btn-small" data-i18n="addApp">➕ App</button>
+                    </div>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem;" data-i18n="dragToReorder">
+                    Arrastra para reordenar secciones y aplicaciones. Haz clic en una sección para expandir/colapsar.
+                </p>
+                <div id="contentList">
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <p>Cargando...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Links -->
+        <div class="tab-content" id="tab-links">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><img src="https://api.iconify.design/mdi/link.svg" alt="" class="mdi-icon" style="width:18px;height:18px;vertical-align:middle;margin-right:4px;"> <span data-i18n="linksOfInterest">Links de Interés</span></h2>
+                    <button onclick="openLinkModal()" class="btn btn-primary btn-small" data-i18n="addNew">➕ Nuevo</button>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;" data-i18n="linksDescription">
+                    Enlaces rápidos que aparecerán en el pie del dashboard. El icono será el favicon del sitio automáticamente.
+                </p>
+                <div id="linksList">
+                    <div class="empty-state">
+                        <div class="empty-icon">🔗</div>
+                        <p>No hay links</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Personalización -->
+        <div class="tab-content" id="tab-theme">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><img src="https://api.iconify.design/mdi/palette.svg" alt="" class="mdi-icon" style="width:18px;height:18px;vertical-align:middle;margin-right:4px;"> <span data-i18n="customization">Personalización</span></h2>
+                </div>
+
+                <h3 style="margin-bottom: 0.875rem; font-size: 0.9rem; color: var(--text-secondary);"><img src="https://api.iconify.design/mdi/cog.svg" alt="" class="mdi-icon" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;opacity:0.7;"> <span data-i18n="general">General</span></h3>
+                <form id="configForm" style="margin-bottom: 1.5rem;">
+                    <div class="form-group">
+                        <label for="portalTitle" data-i18n="title">Título</label>
+                        <input type="text" id="portalTitle" placeholder="Mi Homelab">
+                    </div>
+                    <div class="form-group">
+                        <label for="portalSubtitle" data-i18n="subtitle">Subtítulo</label>
+                        <input type="text" id="portalSubtitle" placeholder="Centro de Control">
+                    </div>
+                    <div class="form-group">
+                        <label for="portalFooterText" data-i18n="footerText">Texto del Footer</label>
+                        <input type="text" id="portalFooterText" placeholder="Homelab Personal">
+                        <small data-i18n="footerTextHelp">Texto que aparece en el pie de página del dashboard</small>
+                    </div>
+                </form>
+
+                <h3 style="margin-bottom: 0.875rem; font-size: 0.9rem; color: var(--text-secondary);"><img src="https://api.iconify.design/mdi/panorama-variant.svg" alt="" class="mdi-icon" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;opacity:0.7;"> <span data-i18n="logo">Logo</span></h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <div class="form-group">
+                        <label>Subir Logo (PNG/SVG)</label>
+                        <div class="upload-row">
+                            <input type="file" id="logoFile" accept=".png,.svg,.ico" style="display:none">
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('logoFile').click()">
+                                <img src="https://api.iconify.design/mdi/folder.svg" alt="" class="mdi-icon" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"> Seleccionar archivo
+                            </button>
+                            <span id="logoFileName" style="font-size:0.8rem; color:var(--text-secondary); margin-left:0.5rem;"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="portalLogoUrl">O introducir URL del Logo</label>
+                        <div class="icon-input-row">
+                            <input type="url" id="portalLogoUrl" placeholder="https://example.com/logo.png">
+                            <div class="icon-preview" id="logoPreview">
+                                <span id="logoPreviewContent">🏠</span>
+                            </div>
+                        </div>
+                        <small>Se usará también como favicon. Deja vacío para usar emoji.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="portalLogo">Emoji (si no hay logo)</label>
+                        <input type="text" id="portalLogo" placeholder="🏠">
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 0.875rem; font-size: 0.9rem; color: var(--text-secondary);"><img src="https://api.iconify.design/mdi/palette-outline.svg" alt="" class="mdi-icon" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;opacity:0.7;"> <span data-i18n="colors">Colores</span></h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="colorPrimary">Principal</label>
+                            <input type="color" id="colorPrimary" value="#6366f1">
+                        </div>
+                        <div class="form-group">
+                            <label for="colorSecondary">Secundario</label>
+                            <input type="color" id="colorSecondary" value="#8b5cf6">
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 0.875rem; font-size: 0.9rem; color: var(--text-secondary);"><img src="https://api.iconify.design/mdi/panorama-variant-outline.svg" alt="" class="mdi-icon" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;opacity:0.7;"> <span data-i18n="background">Fondo</span></h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <div class="form-group">
+                        <label for="bgColor">Color de Fondo</label>
+                        <input type="color" id="bgColor" value="#0f172a">
+                        <small>Color base del fondo (se aplica en tema oscuro)</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Subir Imagen de Fondo (JPG/PNG/WEBP)</label>
+                        <div class="upload-row">
+                            <input type="file" id="bgFile" accept=".jpg,.jpeg,.png,.webp" style="display:none">
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('bgFile').click()">
+                                <img src="https://api.iconify.design/mdi/folder.svg" alt="" class="mdi-icon" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"> Seleccionar imagen
+                            </button>
+                            <span id="bgFileName" style="font-size:0.8rem; color:var(--text-secondary); margin-left:0.5rem;"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bgImageUrl">O introducir URL de imagen</label>
+                        <input type="url" id="bgImageUrl" placeholder="https://example.com/background.jpg">
+                        <small>Deja vacío para usar el gradiente por defecto.</small>
+                    </div>
+                    <div id="bgPreviewContainer" style="display:none; margin-top:0.5rem;">
+                        <img id="bgPreviewImg" style="max-width:100%; max-height:100px; border-radius:8px; border:1px solid var(--border);">
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="resetBackground()" style="margin-top:0.5rem;">
+                        <img src="https://api.iconify.design/mdi/sync.svg" alt="" class="mdi-icon" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"> <span data-i18n="restoreColorsAndBg">Restaurar colores y fondo</span>
+                    </button>
+                </div>
+
+                <form id="themeForm">
+                    <button type="submit" class="btn btn-primary"><img src="https://api.iconify.design/mdi/content-save-outline.svg" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;filter:invert(1);"> <span data-i18n="saveAll">Guardar Todo</span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sección -->
+    <div id="sectionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="sectionModalTitle">Nueva Sección</h3>
+                <button class="modal-close" onclick="closeSectionModal()">✕</button>
+            </div>
+            <form id="sectionForm">
+                <input type="hidden" id="sectionId">
+                <div class="form-group">
+                    <label for="sectionName">Nombre *</label>
+                    <input type="text" id="sectionName" placeholder="Ej: Media, Finanzas..." required>
+                </div>
+                <div class="form-group">
+                    <label for="sectionIconUrl"><img src="https://api.iconify.design/mdi/panorama-variant.svg" alt="" class="mdi-icon" style="width:12px;height:12px;vertical-align:middle;margin-right:4px;opacity:0.7;"> URL del Icono</label>
+                    <div class="icon-input-row">
+                        <input type="url" id="sectionIconUrl" placeholder="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/...">
+                        <div class="icon-preview" id="sectionIconPreview">
+                            <span id="sectionIconPreviewContent">📦</span>
+                        </div>
+                    </div>
+                    <small>
+                        <a href="https://selfh.st/icons/" target="_blank">selfh.st/icons</a> |
+                        <a href="https://pictogrammers.com/library/mdi/" target="_blank">MDI</a>
+                    </small>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sectionIcon">Emoji (alternativo)</label>
+                        <input type="text" id="sectionIcon" placeholder="💼">
+                        <small>Se usa si no hay URL</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="sectionColor">Color</label>
+                        <input type="color" id="sectionColor" value="#8b5cf6">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.6rem; margin-top: 1.25rem;">
+                    <button type="submit" class="btn btn-primary"><img src="https://api.iconify.design/mdi/content-save-outline.svg" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;filter:invert(1);"> Guardar</button>
+                    <button type="button" onclick="closeSectionModal()" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Aplicación -->
+    <div id="appModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="appModalTitle">Nueva Aplicación</h3>
+                <button class="modal-close" onclick="closeAppModal()">✕</button>
+            </div>
+            <form id="appForm">
+                <input type="hidden" id="appId">
+                <div class="form-group">
+                    <label for="appSection">Sección *</label>
+                    <select id="appSection" required>
+                        <option value="">Selecciona...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appName">Nombre *</label>
+                    <input type="text" id="appName" placeholder="Ej: Home Assistant" required>
+                </div>
+                <div class="form-group">
+                    <label for="appUrl">URL *</label>
+                    <input type="url" id="appUrl" placeholder="https://..." required>
+                </div>
+                <div class="form-group">
+                    <label for="appDescription">Descripción</label>
+                    <textarea id="appDescription" placeholder="Descripción breve..." rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="appIconUrl"><img src="https://api.iconify.design/mdi/panorama-variant.svg" alt="" class="mdi-icon" style="width:12px;height:12px;vertical-align:middle;margin-right:4px;opacity:0.7;"> URL del Icono</label>
+                    <div class="icon-input-row">
+                        <input type="url" id="appIconUrl" placeholder="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/app-name.svg">
+                        <div class="icon-preview" id="iconPreview">
+                            <span id="iconPreviewContent">🔗</span>
+                        </div>
+                    </div>
+                    <small>
+                        Repositorios: <a href="https://selfh.st/icons/" target="_blank">selfh.st/icons</a>,
+                        <a href="https://github.com/walkxcode/dashboard-icons" target="_blank">dashboard-icons</a>
+                    </small>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appIcon">Emoji (alternativo)</label>
+                        <input type="text" id="appIcon" placeholder="🏠">
+                        <small>Se usará si no hay URL de icono</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="appColor">Color de fondo</label>
+                        <input type="color" id="appColor" value="#6366f1">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.6rem; margin-top: 1.25rem;">
+                    <button type="submit" class="btn btn-primary"><img src="https://api.iconify.design/mdi/content-save-outline.svg" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;filter:invert(1);"> Guardar</button>
+                    <button type="button" onclick="closeAppModal()" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Link -->
+    <div id="linkModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="linkModalTitle">Nuevo Link</h3>
+                <button class="modal-close" onclick="closeLinkModal()">✕</button>
+            </div>
+            <form id="linkForm">
+                <input type="hidden" id="linkId">
+                <div class="form-group">
+                    <label for="linkName">Nombre *</label>
+                    <input type="text" id="linkName" placeholder="Ej: GitHub, Google..." required>
+                </div>
+                <div class="form-group">
+                    <label for="linkUrl">URL *</label>
+                    <input type="url" id="linkUrl" placeholder="https://..." required>
+                    <small>El favicon se obtendrá automáticamente de la URL</small>
+                </div>
+                <div class="form-group">
+                    <label for="linkIconUrl">URL del Icono (opcional)</label>
+                    <input type="url" id="linkIconUrl" placeholder="Dejar vacío para usar el favicon automático">
+                    <small>Solo si quieres usar un icono personalizado en lugar del favicon</small>
+                </div>
+                <div style="display: flex; gap: 0.6rem; margin-top: 1.25rem;">
+                    <button type="submit" class="btn btn-primary"><img src="https://api.iconify.design/mdi/content-save-outline.svg" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;filter:invert(1);"> Guardar</button>
+                    <button type="button" onclick="closeLinkModal()" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'api/portal.php';
+        let sections = [];
+        let apps = [];
+        let links = [];
+        let currentLang = 'es';
+
+        // Sistema de traducciones
+        const translations = {
+            es: {
+                // Header
+                settings: 'Configuración',
+                settingsSubtitle: 'Secciones, aplicaciones y personalización',
+                backToPortal: '← Portal',
+                // Tabs
+                tabContent: 'Contenido',
+                tabLinks: 'Links',
+                tabTheme: 'Tema',
+                // Content section
+                sectionsAndApps: 'Secciones y Apps',
+                addSection: '➕ Sección',
+                addApp: '➕ App',
+                dragToReorder: 'Arrastra para reordenar secciones y aplicaciones. Haz clic en una sección para expandir/colapsar.',
+                noSections: 'No hay secciones. Crea una primero.',
+                noAppsInSection: 'Sin apps en esta sección',
+                apps: 'apps',
+                // Links section
+                linksOfInterest: 'Links de Interés',
+                addNew: '➕ Nuevo',
+                linksDescription: 'Enlaces rápidos que aparecerán en el pie del dashboard. El icono será el favicon del sitio automáticamente.',
+                noLinks: 'No hay links',
+                // Theme section
+                customization: 'Personalización',
+                general: 'General',
+                title: 'Título',
+                subtitle: 'Subtítulo',
+                footerText: 'Texto del Footer',
+                footerTextHelp: 'Texto que aparece en el pie de página del dashboard',
+                logo: 'Logo',
+                uploadLogo: 'Subir Logo (PNG/SVG)',
+                selectFile: 'Seleccionar archivo',
+                orEnterLogoUrl: 'O introducir URL del Logo',
+                logoFaviconHelp: 'Se usará también como favicon. Deja vacío para usar emoji.',
+                emojiIfNoLogo: 'Emoji (si no hay logo)',
+                colors: 'Colores',
+                primaryColor: 'Principal',
+                secondaryColor: 'Secundario',
+                background: 'Fondo',
+                backgroundColor: 'Color de Fondo',
+                bgColorHelp: 'Color base del fondo (se aplica en tema oscuro)',
+                uploadBgImage: 'Subir Imagen de Fondo (JPG/PNG/WEBP)',
+                selectImage: 'Seleccionar imagen',
+                orEnterBgUrl: 'O introducir URL de imagen',
+                bgUrlHelp: 'Deja vacío para usar el gradiente por defecto.',
+                restoreColorsAndBg: 'Restaurar colores y fondo',
+                saveAll: 'Guardar Todo',
+                // Modals
+                newSection: 'Nueva Sección',
+                editSection: 'Editar Sección',
+                newApp: 'Nueva Aplicación',
+                editApp: 'Editar Aplicación',
+                newLink: 'Nuevo Link',
+                editLink: 'Editar Link',
+                name: 'Nombre',
+                iconUrl: 'URL del Icono',
+                emojiAlternative: 'Emoji (alternativo)',
+                usedIfNoUrl: 'Se usa si no hay URL',
+                color: 'Color',
+                save: 'Guardar',
+                cancel: 'Cancelar',
+                section: 'Sección',
+                url: 'URL',
+                description: 'Descripción',
+                bgColor: 'Color de fondo',
+                usedIfNoIconUrl: 'Se usará si no hay URL de icono',
+                faviconAutomatic: 'El favicon se obtendrá automáticamente de la URL',
+                iconUrlOptional: 'URL del Icono (opcional)',
+                leaveEmptyForFavicon: 'Dejar vacío para usar el favicon automático',
+                customIconHelp: 'Solo si quieres usar un icono personalizado en lugar del favicon',
+                // Alerts
+                saved: '✅ Guardado',
+                created: '✅ Creada',
+                updated: '✅ Actualizada',
+                deleted: '✅ Eliminada',
+                orderUpdated: '✅ Orden actualizado',
+                bgRestored: '✅ Fondo y colores restaurados. Recuerda guardar los cambios.',
+                logoUploaded: '✅ Logo subido correctamente',
+                bgUploaded: '✅ Imagen de fondo subida correctamente',
+                uploading: '⏳ Subiendo...',
+                connectionError: 'Error de conexión',
+                error: 'Error',
+                // Confirmations
+                confirmDeleteSection: '¿Eliminar esta sección?',
+                confirmDeleteSectionWithApps: 'Esta sección tiene {n} apps. ¿Eliminar?',
+                confirmDeleteApp: '¿Eliminar esta aplicación?',
+                confirmDeleteLink: '¿Eliminar este link?',
+                // Theme selector
+                themeLight: 'Tema claro',
+                themeSystem: 'Tema del sistema',
+                themeDark: 'Tema oscuro',
+                loading: 'Cargando...'
+            },
+            en: {
+                // Header
+                settings: 'Settings',
+                settingsSubtitle: 'Sections, applications and customization',
+                backToPortal: '← Portal',
+                // Tabs
+                tabContent: 'Content',
+                tabLinks: 'Links',
+                tabTheme: 'Theme',
+                // Content section
+                sectionsAndApps: 'Sections & Apps',
+                addSection: '➕ Section',
+                addApp: '➕ App',
+                dragToReorder: 'Drag to reorder sections and applications. Click a section to expand/collapse.',
+                noSections: 'No sections. Create one first.',
+                noAppsInSection: 'No apps in this section',
+                apps: 'apps',
+                // Links section
+                linksOfInterest: 'Links of Interest',
+                addNew: '➕ New',
+                linksDescription: 'Quick links that will appear at the dashboard footer. The icon will be the site favicon automatically.',
+                noLinks: 'No links',
+                // Theme section
+                customization: 'Customization',
+                general: 'General',
+                title: 'Title',
+                subtitle: 'Subtitle',
+                footerText: 'Footer Text',
+                footerTextHelp: 'Text that appears at the dashboard footer',
+                logo: 'Logo',
+                uploadLogo: 'Upload Logo (PNG/SVG)',
+                selectFile: 'Select file',
+                orEnterLogoUrl: 'Or enter Logo URL',
+                logoFaviconHelp: 'Will also be used as favicon. Leave empty to use emoji.',
+                emojiIfNoLogo: 'Emoji (if no logo)',
+                colors: 'Colors',
+                primaryColor: 'Primary',
+                secondaryColor: 'Secondary',
+                background: 'Background',
+                backgroundColor: 'Background Color',
+                bgColorHelp: 'Base background color (applies in dark theme)',
+                uploadBgImage: 'Upload Background Image (JPG/PNG/WEBP)',
+                selectImage: 'Select image',
+                orEnterBgUrl: 'Or enter image URL',
+                bgUrlHelp: 'Leave empty to use default gradient.',
+                restoreColorsAndBg: 'Restore colors and background',
+                saveAll: 'Save All',
+                // Modals
+                newSection: 'New Section',
+                editSection: 'Edit Section',
+                newApp: 'New Application',
+                editApp: 'Edit Application',
+                newLink: 'New Link',
+                editLink: 'Edit Link',
+                name: 'Name',
+                iconUrl: 'Icon URL',
+                emojiAlternative: 'Emoji (alternative)',
+                usedIfNoUrl: 'Used if no URL',
+                color: 'Color',
+                save: 'Save',
+                cancel: 'Cancel',
+                section: 'Section',
+                url: 'URL',
+                description: 'Description',
+                bgColor: 'Background color',
+                usedIfNoIconUrl: 'Will be used if no icon URL',
+                faviconAutomatic: 'Favicon will be obtained automatically from URL',
+                iconUrlOptional: 'Icon URL (optional)',
+                leaveEmptyForFavicon: 'Leave empty to use automatic favicon',
+                customIconHelp: 'Only if you want a custom icon instead of favicon',
+                // Alerts
+                saved: '✅ Saved',
+                created: '✅ Created',
+                updated: '✅ Updated',
+                deleted: '✅ Deleted',
+                orderUpdated: '✅ Order updated',
+                bgRestored: '✅ Background and colors restored. Remember to save changes.',
+                logoUploaded: '✅ Logo uploaded successfully',
+                bgUploaded: '✅ Background image uploaded successfully',
+                uploading: '⏳ Uploading...',
+                connectionError: 'Connection error',
+                error: 'Error',
+                // Confirmations
+                confirmDeleteSection: 'Delete this section?',
+                confirmDeleteSectionWithApps: 'This section has {n} apps. Delete?',
+                confirmDeleteApp: 'Delete this application?',
+                confirmDeleteLink: 'Delete this link?',
+                // Theme selector
+                themeLight: 'Light theme',
+                themeSystem: 'System theme',
+                themeDark: 'Dark theme',
+                loading: 'Loading...'
+            }
+        };
+
+        // Detectar idioma del navegador
+        function detectLanguage() {
+            const browserLang = navigator.language || navigator.userLanguage;
+            const lang = browserLang.substring(0, 2).toLowerCase();
+            return translations[lang] ? lang : 'es';
+        }
+
+        // Obtener traducción
+        function t(key) {
+            return translations[currentLang][key] || translations['es'][key] || key;
+        }
+
+        // Aplicar traducciones a la página
+        function applyTranslations() {
+            document.documentElement.lang = currentLang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = t(key);
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                el.placeholder = t(key);
+            });
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                el.title = t(key);
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                el.innerHTML = el.innerHTML.replace(/>[^<]+</, '>' + t(key) + '<');
+            });
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            currentLang = detectLanguage();
+            applyTranslations();
+            initializeTheme();
+            initializeThemeSelector();
+            initializeTabs();
+            loadData();
+            initializeForms();
+            initializeIconPreview();
+            initializeFileUploads();
+        });
+
+        // Tema
+        function initializeTheme() {
+            const saved = localStorage.getItem('themePreference') || 'system';
+            document.documentElement.setAttribute('data-theme', saved);
+            updateThemeSelector(saved);
+        }
+
+        function updateThemeSelector(theme) {
+            document.querySelectorAll('.theme-option').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.theme === theme);
+            });
+        }
+
+        function initializeThemeSelector() {
+            document.querySelectorAll('.theme-option').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const theme = btn.dataset.theme;
+                    document.documentElement.setAttribute('data-theme', theme);
+                    localStorage.setItem('themePreference', theme);
+                    updateThemeSelector(theme);
+                });
+            });
+        }
+
+        // Tabs
+        function initializeTabs() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+                });
+            });
+        }
+
+        // Cargar datos
+        async function loadData() {
+            try {
+                const response = await fetch(`${API_BASE}?action=getSections`);
+                const result = await response.json();
+                if (result.success) {
+                    sections = result.data.sections || [];
+                    apps = result.data.apps || [];
+                    links = result.data.links || [];
+                    renderContent();
+                    renderLinks();
+                    populateSectionSelector();
+                    loadThemeSettings();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Renderizar secciones
+        // Renderizar contenido unificado (Secciones + Apps)
+        function renderContent() {
+            const container = document.getElementById('contentList');
+            if (sections.length === 0) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-icon">📂</div><p>${t('noSections')}</p></div>`;
+                return;
+            }
+            sections.sort((a, b) => (a.order || 0) - (b.order || 0));
+            container.innerHTML = sections.map((section, index) => {
+                const sectionApps = apps.filter(a => a.sectionId === section.id).sort((a, b) => (a.order || 0) - (b.order || 0));
+                const sectionIconHtml = section.iconUrl
+                    ? `<img src="${section.iconUrl}" alt="" style="width:20px;height:20px;object-fit:contain;" onerror="this.parentElement.innerHTML='📦'">`
+                    : (section.icon || '📦');
+                const appsHtml = sectionApps.length > 0 ? sectionApps.map((app, i) => {
+                    const appIconHtml = app.iconUrl
+                        ? `<img src="${app.iconUrl}" alt="" style="width:18px;height:18px;object-fit:contain;" onerror="this.parentElement.innerHTML='🔗'">`
+                        : (app.icon || '🔗');
+                    return `
+                        <div class="app-item" draggable="true" data-app-id="${app.id}" data-section-id="${section.id}">
+                            <div class="item-info">
+                                <span class="drag-handle">⋮⋮</span>
+                                <div class="item-icon" style="background: ${app.color || 'linear-gradient(135deg, var(--primary), var(--secondary))'}; width:32px; height:32px; min-width:32px;">
+                                    ${appIconHtml}
+                                </div>
+                                <div class="item-details">
+                                    <div class="item-name" style="font-size:0.8rem;">${app.name}</div>
+                                    <div class="item-meta">${app.url}</div>
+                                </div>
+                            </div>
+                            <div class="item-actions">
+                                <button onclick="event.stopPropagation(); editApp(${app.id})" class="btn btn-secondary btn-small"><img src="https://api.iconify.design/mdi/pencil.svg" alt="Editar" class="mdi-icon" style="width:14px;height:14px;"></button>
+                                <button onclick="event.stopPropagation(); deleteApp(${app.id})" class="btn btn-danger btn-small"><img src="https://api.iconify.design/mdi/delete.svg" alt="Eliminar" style="width:14px;height:14px;filter:invert(1);"></button>
+                            </div>
+                        </div>`;
+                }).join('') : `<div class="empty-apps">${t('noAppsInSection')}</div>`;
+                return `
+                    <div class="section-block" draggable="true" data-section-id="${section.id}">
+                        <div class="section-header-row" onclick="toggleSection(this)">
+                            <span class="drag-handle" style="margin-right:0.5rem;">⋮⋮</span>
+                            <span class="section-toggle">▼</span>
+                            <div class="item-icon" style="background: ${section.color || 'var(--secondary)'}; width:32px; height:32px; min-width:32px; margin-right:0.6rem;">
+                                ${sectionIconHtml}
+                            </div>
+                            <div class="item-details" style="flex:1;">
+                                <div class="item-name">${section.name}</div>
+                                <div class="item-meta">${sectionApps.length} ${t('apps')}</div>
+                            </div>
+                            <div class="item-actions" onclick="event.stopPropagation();">
+                                <button onclick="editSection(${section.id})" class="btn btn-secondary btn-small"><img src="https://api.iconify.design/mdi/pencil.svg" alt="Editar" class="mdi-icon" style="width:14px;height:14px;"></button>
+                                <button onclick="deleteSection(${section.id})" class="btn btn-danger btn-small"><img src="https://api.iconify.design/mdi/delete.svg" alt="Eliminar" style="width:14px;height:14px;filter:invert(1);"></button>
+                            </div>
+                        </div>
+                        <div class="section-apps">${appsHtml}</div>
+                    </div>`;
+            }).join('');
+            initializeContentDragAndDrop();
+        }
+
+        function toggleSection(el) { el.closest('.section-block').classList.toggle('collapsed'); }
+
+        let draggedElement = null;
+        let draggedApp = null;
+
+        function initializeContentDragAndDrop() {
+            // Secciones drag&drop
+            document.querySelectorAll('.section-block[draggable="true"]').forEach(item => {
+                item.addEventListener('dragstart', e => { if (e.target.classList.contains('app-item')) return; draggedElement = item; item.classList.add('dragging'); });
+                item.addEventListener('dragend', () => { item.classList.remove('dragging'); document.querySelectorAll('.section-block').forEach(i => i.classList.remove('drag-over')); });
+                item.addEventListener('dragover', e => { e.preventDefault(); if (item !== draggedElement && draggedElement?.classList.contains('section-block')) item.classList.add('drag-over'); });
+                item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
+                item.addEventListener('drop', async e => {
+                    if (!draggedElement?.classList.contains('section-block') || draggedElement === item) return;
+                    e.stopPropagation();
+                    const draggedId = parseInt(draggedElement.dataset.sectionId);
+                    const targetId = parseInt(item.dataset.sectionId);
+                    const di = sections.findIndex(s => s.id === draggedId);
+                    const ti = sections.findIndex(s => s.id === targetId);
+                    const [r] = sections.splice(di, 1); sections.splice(ti, 0, r);
+                    sections.forEach((s, i) => s.order = i);
+                    await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reorderSections', sections }) });
+                    renderContent(); showAlert(t('orderUpdated'), 'success');
+                });
+            });
+            // Apps drag&drop
+            document.querySelectorAll('.section-apps .app-item[draggable="true"]').forEach(item => {
+                item.addEventListener('dragstart', e => { e.stopPropagation(); draggedApp = item; item.classList.add('dragging'); });
+                item.addEventListener('dragend', () => { item.classList.remove('dragging'); document.querySelectorAll('.app-item').forEach(i => i.classList.remove('drag-over')); });
+                item.addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); if (item !== draggedApp && draggedApp) item.classList.add('drag-over'); });
+                item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
+                item.addEventListener('drop', async e => {
+                    e.stopPropagation(); if (!draggedApp || draggedApp === item) return;
+                    const draggedId = parseInt(draggedApp.dataset.appId);
+                    const targetId = parseInt(item.dataset.appId);
+                    const targetSectionId = parseInt(item.dataset.sectionId);
+
+                    // Encontrar índices en el array
+                    const di = apps.findIndex(a => a.id === draggedId);
+                    const ti = apps.findIndex(a => a.id === targetId);
+
+                    // Mover la app en el array (como las secciones)
+                    const [movedApp] = apps.splice(di, 1);
+                    movedApp.sectionId = targetSectionId;
+                    apps.splice(ti, 0, movedApp);
+
+                    // Actualizar orden de todas las apps
+                    apps.forEach((a, i) => a.order = i);
+
+                    await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reorderApps', apps }) });
+                    renderContent(); showAlert(t('orderUpdated'), 'success');
+                });
+            });
+        }
+
+        function populateSectionSelector() {
+            const selector = document.getElementById('appSection');
+            selector.innerHTML = '<option value="">Selecciona...</option>' + sections.map(s => `<option value="${s.id}">${s.icon || '📦'} ${s.name}</option>`).join('');
+        }
+
+        // Modales Sección
+        function openSectionModal(section = null) {
+            const modal = document.getElementById('sectionModal');
+            const preview = document.getElementById('sectionIconPreviewContent');
+
+            if (section) {
+                document.getElementById('sectionModalTitle').textContent = t('editSection');
+                document.getElementById('sectionId').value = section.id;
+                document.getElementById('sectionName').value = section.name;
+                document.getElementById('sectionIcon').value = section.icon || '';
+                document.getElementById('sectionIconUrl').value = section.iconUrl || '';
+                document.getElementById('sectionColor').value = section.color || '#8b5cf6';
+
+                // Actualizar preview
+                if (section.iconUrl) {
+                    preview.innerHTML = `<img src="${section.iconUrl}" alt="Preview" onerror="this.parentElement.innerHTML='❌'">`;
+                } else if (section.icon) {
+                    preview.textContent = section.icon;
+                } else {
+                    preview.textContent = '📦';
+                }
+            } else {
+                document.getElementById('sectionModalTitle').textContent = t('newSection');
+                document.getElementById('sectionForm').reset();
+                document.getElementById('sectionId').value = '';
+                document.getElementById('sectionColor').value = '#8b5cf6';
+                preview.textContent = '📦';
+            }
+            modal.classList.add('show');
+        }
+
+        function closeSectionModal() { document.getElementById('sectionModal').classList.remove('show'); }
+        function editSection(id) { const s = sections.find(s => s.id === id); if (s) openSectionModal(s); }
+
+        async function deleteSection(id) {
+            const sectionApps = apps.filter(a => a.sectionId === id);
+            if (!confirm(sectionApps.length > 0 ? t('confirmDeleteSectionWithApps').replace('{n}', sectionApps.length) : t('confirmDeleteSection'))) return;
+            try {
+                const res = await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'deleteSection', id }) });
+                const result = await res.json();
+                if (result.success) { showAlert(t('deleted'), 'success'); loadData(); }
+                else showAlert(t('error') + ': ' + result.error, 'error');
+            } catch (e) { showAlert(t('connectionError'), 'error'); }
+        }
+
+        // Modales App
+        function openAppModal(app = null) {
+            const modal = document.getElementById('appModal');
+            const preview = document.getElementById('iconPreviewContent');
+
+            if (app) {
+                document.getElementById('appModalTitle').textContent = t('editApp');
+                document.getElementById('appId').value = app.id;
+                document.getElementById('appSection').value = app.sectionId;
+                document.getElementById('appName').value = app.name;
+                document.getElementById('appUrl').value = app.url;
+                document.getElementById('appDescription').value = app.description || '';
+                document.getElementById('appIcon').value = app.icon || '';
+                document.getElementById('appColor').value = app.color || '#6366f1';
+                document.getElementById('appIconUrl').value = app.iconUrl || '';
+
+                // Actualizar preview
+                if (app.iconUrl) {
+                    preview.innerHTML = `<img src="${app.iconUrl}" alt="Preview" onerror="this.parentElement.innerHTML='❌'">`;
+                } else if (app.icon) {
+                    preview.textContent = app.icon;
+                } else {
+                    preview.textContent = '🔗';
+                }
+            } else {
+                document.getElementById('appModalTitle').textContent = t('newApp');
+                document.getElementById('appForm').reset();
+                document.getElementById('appId').value = '';
+                document.getElementById('appColor').value = '#6366f1';
+                preview.textContent = '🔗';
+            }
+            modal.classList.add('show');
+        }
+
+        function closeAppModal() { document.getElementById('appModal').classList.remove('show'); }
+        function editApp(id) { const a = apps.find(a => a.id === id); if (a) openAppModal(a); }
+
+        async function deleteApp(id) {
+            if (!confirm(t('confirmDeleteApp'))) return;
+            try {
+                const res = await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'deleteApp', id }) });
+                const result = await res.json();
+                if (result.success) { showAlert(t('deleted'), 'success'); loadData(); }
+                else showAlert(t('error') + ': ' + result.error, 'error');
+            } catch (e) { showAlert(t('connectionError'), 'error'); }
+        }
+
+        // Renderizar links con drag&drop
+        function renderLinks() {
+            const container = document.getElementById('linksList');
+            if (links.length === 0) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-icon">🔗</div><p>${t('noLinks')}</p></div>`;
+                return;
+            }
+            container.innerHTML = links.map((link, index) => {
+                const faviconUrl = link.iconUrl || `https://www.google.com/s2/favicons?domain=${new URL(link.url).hostname}&sz=32`;
+                return `
+                    <div class="app-item" draggable="true" data-link-id="${link.id}" data-order="${index}">
+                        <div class="item-info">
+                            <span class="drag-handle">⋮⋮</span>
+                            <div class="item-icon" style="background: var(--card-bg);">
+                                <img src="${faviconUrl}" alt="" style="width:20px;height:20px;" onerror="this.parentElement.innerHTML='🔗'">
+                            </div>
+                            <div class="item-details">
+                                <div class="item-name">${link.name}</div>
+                                <div class="item-meta">${link.url}</div>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button onclick="editLink(${link.id})" class="btn btn-secondary btn-small"><img src="https://api.iconify.design/mdi/pencil.svg" alt="Editar" class="mdi-icon" style="width:14px;height:14px;"></button>
+                            <button onclick="deleteLink(${link.id})" class="btn btn-danger btn-small"><img src="https://api.iconify.design/mdi/delete.svg" alt="Eliminar" style="width:14px;height:14px;filter:invert(1);"></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            initializeLinkDragAndDrop();
+        }
+
+        let draggedLink = null;
+        function initializeLinkDragAndDrop() {
+            document.querySelectorAll('.app-item[data-link-id]').forEach(item => {
+                item.addEventListener('dragstart', e => { draggedLink = item; item.classList.add('dragging'); });
+                item.addEventListener('dragend', () => { item.classList.remove('dragging'); document.querySelectorAll('.app-item[data-link-id]').forEach(i => i.classList.remove('drag-over')); });
+                item.addEventListener('dragover', e => { e.preventDefault(); if (item !== draggedLink && item.dataset.linkId) item.classList.add('drag-over'); });
+                item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
+                item.addEventListener('drop', async e => {
+                    e.stopPropagation();
+                    if (draggedLink !== item && item.dataset.linkId) {
+                        const di = links.findIndex(l => l.id === parseInt(draggedLink.dataset.linkId));
+                        const ti = links.findIndex(l => l.id === parseInt(item.dataset.linkId));
+                        const [r] = links.splice(di, 1); links.splice(ti, 0, r);
+                        links.forEach((l, i) => l.order = i);
+                        await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reorderLinks', links }) });
+                        renderLinks(); showAlert(t('orderUpdated'), 'success');
+                    }
+                });
+            });
+        }
+
+        // Modales Link
+        function openLinkModal(link = null) {
+            const modal = document.getElementById('linkModal');
+            if (link) {
+                document.getElementById('linkModalTitle').textContent = t('editLink');
+                document.getElementById('linkId').value = link.id;
+                document.getElementById('linkName').value = link.name;
+                document.getElementById('linkUrl').value = link.url;
+                document.getElementById('linkIconUrl').value = link.iconUrl || '';
+            } else {
+                document.getElementById('linkModalTitle').textContent = t('newLink');
+                document.getElementById('linkForm').reset();
+                document.getElementById('linkId').value = '';
+            }
+            modal.classList.add('show');
+        }
+
+        function closeLinkModal() { document.getElementById('linkModal').classList.remove('show'); }
+        function editLink(id) { const l = links.find(l => l.id === id); if (l) openLinkModal(l); }
+
+        async function deleteLink(id) {
+            if (!confirm(t('confirmDeleteLink'))) return;
+            try {
+                const res = await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'deleteLink', id }) });
+                const result = await res.json();
+                if (result.success) { showAlert(t('deleted'), 'success'); loadData(); }
+                else showAlert(t('error') + ': ' + result.error, 'error');
+            } catch (e) { showAlert(t('connectionError'), 'error'); }
+        }
+
+        // Preview del icono de apps
+        function initializeIconPreview() {
+            // Preview de app
+            const iconUrlInput = document.getElementById('appIconUrl');
+            const iconEmojiInput = document.getElementById('appIcon');
+            const preview = document.getElementById('iconPreviewContent');
+
+            function updateAppPreview() {
+                const url = iconUrlInput.value.trim();
+                const emoji = iconEmojiInput.value.trim();
+                if (url) {
+                    preview.innerHTML = `<img src="${url}" alt="Preview" onerror="this.parentElement.innerHTML='❌'">`;
+                } else if (emoji) {
+                    preview.textContent = emoji;
+                } else {
+                    preview.textContent = '🔗';
+                }
+            }
+            iconUrlInput.addEventListener('input', updateAppPreview);
+            iconEmojiInput.addEventListener('input', updateAppPreview);
+
+            // Preview de sección
+            const sectionIconUrl = document.getElementById('sectionIconUrl');
+            const sectionIconEmoji = document.getElementById('sectionIcon');
+            const sectionPreview = document.getElementById('sectionIconPreviewContent');
+
+            function updateSectionPreview() {
+                const url = sectionIconUrl.value.trim();
+                const emoji = sectionIconEmoji.value.trim();
+                if (url) {
+                    sectionPreview.innerHTML = `<img src="${url}" alt="Preview" onerror="this.parentElement.innerHTML='❌'">`;
+                } else if (emoji) {
+                    sectionPreview.textContent = emoji;
+                } else {
+                    sectionPreview.textContent = '📦';
+                }
+            }
+            sectionIconUrl.addEventListener('input', updateSectionPreview);
+            sectionIconEmoji.addEventListener('input', updateSectionPreview);
+
+            // Preview de logo
+            const logoUrl = document.getElementById('portalLogoUrl');
+            const logoEmoji = document.getElementById('portalLogo');
+            const logoPreview = document.getElementById('logoPreviewContent');
+
+            function updateLogoPreview() {
+                const url = logoUrl.value.trim();
+                const emoji = logoEmoji.value.trim();
+                if (url) {
+                    logoPreview.innerHTML = `<img src="${url}" alt="Preview" style="width:32px;height:32px;object-fit:contain;" onerror="this.parentElement.innerHTML='❌'">`;
+                } else if (emoji) {
+                    logoPreview.textContent = emoji;
+                } else {
+                    logoPreview.textContent = '🏠';
+                }
+            }
+            logoUrl.addEventListener('input', updateLogoPreview);
+            logoEmoji.addEventListener('input', updateLogoPreview);
+        }
+
+        // Formularios
+        function initializeForms() {
+            document.getElementById('sectionForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const id = document.getElementById('sectionId').value;
+                const data = {
+                    action: id ? 'updateSection' : 'addSection',
+                    id: id || undefined,
+                    name: document.getElementById('sectionName').value,
+                    icon: document.getElementById('sectionIcon').value,
+                    iconUrl: document.getElementById('sectionIconUrl').value,
+                    color: document.getElementById('sectionColor').value
+                };
+                try {
+                    const res = await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+                    const result = await res.json();
+                    if (result.success) { showAlert(id ? t('updated') : t('created'), 'success'); closeSectionModal(); loadData(); }
+                    else showAlert(t('error') + ': ' + result.error, 'error');
+                } catch (e) { showAlert(t('connectionError'), 'error'); }
+            });
+
+            document.getElementById('appForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const id = document.getElementById('appId').value;
+                const data = {
+                    action: id ? 'updateApp' : 'addApp',
+                    id: id || undefined,
+                    sectionId: parseInt(document.getElementById('appSection').value),
+                    name: document.getElementById('appName').value,
+                    url: document.getElementById('appUrl').value,
+                    description: document.getElementById('appDescription').value,
+                    icon: document.getElementById('appIcon').value,
+                    iconUrl: document.getElementById('appIconUrl').value,
+                    color: document.getElementById('appColor').value
+                };
+                try {
+                    const res = await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+                    const result = await res.json();
+                    if (result.success) { showAlert(id ? t('updated') : t('created'), 'success'); closeAppModal(); loadData(); }
+                    else showAlert(t('error') + ': ' + result.error, 'error');
+                } catch (e) { showAlert(t('connectionError'), 'error'); }
+            });
+
+            document.getElementById('linkForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                const id = document.getElementById('linkId').value;
+                const data = {
+                    action: id ? 'updateLink' : 'addLink',
+                    id: id || undefined,
+                    name: document.getElementById('linkName').value,
+                    url: document.getElementById('linkUrl').value,
+                    iconUrl: document.getElementById('linkIconUrl').value
+                };
+                try {
+                    const res = await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+                    const result = await res.json();
+                    if (result.success) { showAlert(id ? t('updated') : t('created'), 'success'); closeLinkModal(); loadData(); }
+                    else showAlert(t('error') + ': ' + result.error, 'error');
+                } catch (e) { showAlert(t('connectionError'), 'error'); }
+            });
+
+            document.getElementById('themeForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                await saveThemeSettings();
+            });
+        }
+
+        // Tema settings
+        async function loadThemeSettings() {
+            try {
+                const res = await fetch('data/portal-theme.json');
+                if (res.ok) {
+                    const theme = await res.json();
+                    // Colores
+                    if (theme.primary) document.getElementById('colorPrimary').value = theme.primary;
+                    if (theme.secondary) document.getElementById('colorSecondary').value = theme.secondary;
+                    // Config
+                    if (theme.config) {
+                        if (theme.config.title) document.getElementById('portalTitle').value = theme.config.title;
+                        if (theme.config.subtitle) document.getElementById('portalSubtitle').value = theme.config.subtitle;
+                        if (theme.config.footerText) document.getElementById('portalFooterText').value = theme.config.footerText;
+                        if (theme.config.logo) document.getElementById('portalLogo').value = theme.config.logo;
+                        if (theme.config.logoUrl) {
+                            document.getElementById('portalLogoUrl').value = theme.config.logoUrl;
+                            document.getElementById('logoPreviewContent').innerHTML = `<img src="${theme.config.logoUrl}" alt="Preview" style="width:32px;height:32px;object-fit:contain;" onerror="this.parentElement.innerHTML='❌'">`;
+                        }
+                    }
+                    // Fondo
+                    if (theme.background) {
+                        if (theme.background.color) document.getElementById('bgColor').value = theme.background.color;
+                        if (theme.background.imageUrl) document.getElementById('bgImageUrl').value = theme.background.imageUrl;
+                    }
+                    // Aplicar tema al admin
+                    applyThemeToAdmin(theme);
+                }
+            } catch (e) {}
+        }
+
+        // Aplicar tema al portal de administración
+        function applyThemeToAdmin(theme) {
+            const root = document.documentElement;
+            if (theme.primary) root.style.setProperty('--primary', theme.primary);
+            if (theme.secondary) root.style.setProperty('--secondary', theme.secondary);
+        }
+
+        // Restaurar fondo y colores por defecto
+        function resetBackground() {
+            // Detectar tema actual para el color de fondo correcto
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            let isDark = currentTheme === 'dark';
+
+            // Si es sistema, detectar preferencia del SO
+            if (currentTheme === 'system') {
+                isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+
+            // Restaurar fondo según el tema
+            const defaultBgColor = isDark ? '#0f172a' : '#f8fafc';
+            document.getElementById('bgColor').value = defaultBgColor;
+            document.getElementById('bgImageUrl').value = '';
+            document.getElementById('bgFileName').textContent = '';
+            document.getElementById('bgPreviewContainer').style.display = 'none';
+
+            // Restaurar colores por defecto (estos son iguales para ambos temas)
+            document.getElementById('colorPrimary').value = '#6366f1';
+            document.getElementById('colorSecondary').value = '#8b5cf6';
+            showAlert(t('bgRestored'), 'success');
+        }
+
+        async function saveThemeSettings() {
+            const theme = {
+                primary: document.getElementById('colorPrimary').value,
+                secondary: document.getElementById('colorSecondary').value,
+                config: {
+                    title: document.getElementById('portalTitle').value,
+                    subtitle: document.getElementById('portalSubtitle').value,
+                    footerText: document.getElementById('portalFooterText').value,
+                    logo: document.getElementById('portalLogo').value,
+                    logoUrl: document.getElementById('portalLogoUrl').value
+                },
+                background: {
+                    color: document.getElementById('bgColor').value,
+                    imageUrl: document.getElementById('bgImageUrl').value
+                }
+            };
+            try {
+                const res = await fetch(API_BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'saveTheme', theme }) });
+                const result = await res.json();
+                if (result.success) {
+                    showAlert(t('saved'), 'success');
+                    localStorage.setItem('portalTheme', JSON.stringify(theme));
+                    applyThemeToAdmin(theme);
+                }
+                else showAlert(t('error') + ': ' + result.error, 'error');
+            } catch (e) { showAlert('Error de conexión', 'error'); }
+        }
+
+        function showAlert(message, type) {
+            document.querySelectorAll('.alert').forEach(a => a.remove());
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            document.querySelector('.container').insertBefore(alert, document.querySelector('.container').children[1]);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        // Inicializar subida de archivos
+        function initializeFileUploads() {
+            // Logo upload
+            const logoFile = document.getElementById('logoFile');
+            const logoFileName = document.getElementById('logoFileName');
+            const logoUrlInput = document.getElementById('portalLogoUrl');
+            const logoPreview = document.getElementById('logoPreviewContent');
+
+            logoFile.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                logoFileName.textContent = t('uploading');
+
+                try {
+                    const url = await uploadFileToServer(file, 'logo');
+                    logoUrlInput.value = url;
+                    logoFileName.textContent = '✅ ' + file.name;
+                    logoPreview.innerHTML = `<img src="${url}" alt="Preview" style="width:32px;height:32px;object-fit:contain;" onerror="this.parentElement.innerHTML='❌'">`;
+                    showAlert(t('logoUploaded'), 'success');
+                } catch (error) {
+                    logoFileName.textContent = '❌ Error';
+                    showAlert('Error: ' + error.message, 'error');
+                }
+            });
+
+            // Background upload
+            const bgFile = document.getElementById('bgFile');
+            const bgFileName = document.getElementById('bgFileName');
+            const bgUrlInput = document.getElementById('bgImageUrl');
+            const bgPreviewContainer = document.getElementById('bgPreviewContainer');
+            const bgPreviewImg = document.getElementById('bgPreviewImg');
+
+            bgFile.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                bgFileName.textContent = t('uploading');
+
+                try {
+                    const url = await uploadFileToServer(file, 'background');
+                    bgUrlInput.value = url;
+                    bgFileName.textContent = '✅ ' + file.name;
+                    bgPreviewContainer.style.display = 'block';
+                    bgPreviewImg.src = url;
+                    showAlert(t('bgUploaded'), 'success');
+                } catch (error) {
+                    bgFileName.textContent = '❌ Error';
+                    showAlert('Error: ' + error.message, 'error');
+                }
+            });
+
+            // Preview del fondo cuando se escribe URL manualmente
+            bgUrlInput.addEventListener('input', () => {
+                const url = bgUrlInput.value.trim();
+                if (url) {
+                    bgPreviewContainer.style.display = 'block';
+                    bgPreviewImg.src = url;
+                } else {
+                    bgPreviewContainer.style.display = 'none';
+                }
+            });
+        }
+
+        // Función para subir archivo al servidor
+        async function uploadFileToServer(file, type) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('type', type);
+            formData.append('action', 'uploadFile');
+
+            const response = await fetch(API_BASE, {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                return result.url;
+            } else {
+                throw new Error(result.error || 'Error desconocido');
+            }
+        }
+    </script>
+</body>
+</html>

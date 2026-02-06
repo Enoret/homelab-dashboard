@@ -1,0 +1,27 @@
+# Homelab Dashboard - Docker Compose (Build local)
+# Estructura: docker/ y Dashboard/ al mismo nivel
+# Uso: docker-compose up -d
+
+version: '3.8'
+
+services:
+  dashboard:
+    build:
+      context: ../Dashboard
+      dockerfile: ../docker/Dockerfile
+    image: mbraut/homelab-dashboard:latest
+    container_name: homelab-dashboard
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - dashboard-data:/var/www/html/data
+      - dashboard-uploads:/var/www/html/uploads
+    environment:
+      - TZ=Europe/Madrid
+
+volumes:
+  dashboard-data:
+    name: homelab-dashboard-data
+  dashboard-uploads:
+    name: homelab-dashboard-uploads

@@ -1,0 +1,24 @@
+[
+    {
+        "id": 1,
+        "sectionId": 1,
+        "name": "Gestión de Pagos",
+        "url": "\/gestion-pagos\/",
+        "description": "Control de pagos de servicios del hogar con seguimiento de saldo",
+        "icon": "💰",
+        "color": "#10b981",
+        "visible": true,
+        "order": 0
+    },
+    {
+        "id": 1770223319,
+        "sectionId": 2,
+        "name": "HomeAssistant",
+        "url": "http:\/\/192.168.0.17:8123\/dashboard-home",
+        "description": "Gestión domótica casa",
+        "icon": "🏠",
+        "color": "#00c7fc",
+        "visible": true,
+        "order": 1
+    }
+]

@@ -1,0 +1,16 @@
+[
+    {
+        "id": 2,
+        "name": "Hogar & Servicios",
+        "icon": "🏠",
+        "color": "#8b5cf6",
+        "order": 0
+    },
+    {
+        "id": 1,
+        "name": "Finanzas & Gestión",
+        "icon": "💼",
+        "color": "#6366f1",
+        "order": 1
+    }
+]
